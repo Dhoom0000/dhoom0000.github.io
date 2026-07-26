@@ -5,8 +5,9 @@
     background-image: url("assets/profile.png");
     background-position: center;
     background-size: cover;
-    background-position-y: 190px;
+    background-position-y: 175px;
     clip-path: circle(50%);
+
 }
 
 body {
@@ -17,16 +18,35 @@ body {
     justify-content: center;
     align-items: center;
     display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
 }
 
 .profile {
-    margin: 10%;
-    padding: 10px;
+    margin: 1%;
+    padding: 1%;
     display: flex;
     align-items: center;
     justify-content: space-around;
 }
 
-.profile p {
-    padding: 50px;
+.contact {
+    flex-direction: row;
+    display: flex;
+    /* width: 100vw; */
+    background-color:rgb(9, 9, 255);
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    color: white;
+}
+
+.contact a {
+    margin-inline: 15px;
+
+}
+
+.contact a:any-link {
+    color: white;
 }
