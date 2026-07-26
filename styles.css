@@ -1,0 +1,32 @@
+.pfp-container {
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    background-image: url("assets/profile.png");
+    background-position: center;
+    background-size: cover;
+    background-position-y: 190px;
+    clip-path: circle(50%);
+}
+
+body {
+    font-family: 'Roboto Mono';
+    font-weight: 400;
+    color: antiquewhite;
+    background-color: #171717;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.profile {
+    margin: 10%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.profile p {
+    padding: 50px;
+}
