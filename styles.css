@@ -50,3 +50,17 @@ body {
 .contact a:any-link {
     color: white;
 }
+
+.projects {
+    display: grid;
+    grid-template-areas: "a a a";
+}
+
+.project-div {
+    display: flex;
+    flex-direction: column;
+    background-color: azure;
+    margin: 0.5vw;
+    padding: 0.1vw;
+    align-items: center;
+}
