@@ -39,7 +39,7 @@ body {
     justify-content: center;
     align-content: center;
     align-items: center;
-    color: white;
+    color: antiquewhite;
 }
 
 .contact a {
@@ -48,7 +48,7 @@ body {
 }
 
 .contact a:any-link {
-    color: white;
+    color: antiquewhite;
 }
 
 .projects {
@@ -63,8 +63,11 @@ body {
 .project-div {
     display: flex;
     flex-direction: column;
-    background-color: azure;
     margin: 0.5vw;
     padding: 0.1vw;
     align-items: center;
+}
+
+.projects a:any-link {
+    color: antiquewhite;
 }
