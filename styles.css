@@ -58,6 +58,7 @@ body {
     align-items: center;
     justify-content: center;
     justify-items: center;
+    background-color: #171717;
 }
 
 .project-div {
@@ -70,4 +71,12 @@ body {
 
 .projects a:any-link {
     color: antiquewhite;
+}
+
+.highlight {
+    display: flex;
+    flex-direction: row;
+    width: 70%;
+    justify-content: space-between;
+    /* align-items: center; */
 }
