@@ -52,8 +52,12 @@ body {
 }
 
 .projects {
-    display: grid;
-    grid-template-areas: "a a a";
+    display: flex;
+    width: 70%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
 }
 
 .project-div {
