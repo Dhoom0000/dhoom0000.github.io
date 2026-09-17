@@ -13,8 +13,8 @@
 body {
     font-family: 'Roboto Mono';
     font-weight: 400;
-    color: antiquewhite;
-    background-color: #171717;
+    color: #171717;
+    background-color: antiquewhite;
     justify-content: center;
     align-items: center;
     display: flex;
@@ -58,7 +58,7 @@ body {
     align-items: center;
     justify-content: center;
     justify-items: center;
-    background-color: #171717;
+    background-color: antiquewhite;
 }
 
 .project-div {
@@ -70,7 +70,7 @@ body {
 }
 
 .projects a:any-link {
-    color: antiquewhite;
+    color: #171717;
 }
 
 .highlight {
