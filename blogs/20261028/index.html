@@ -1,35 +1,192 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.15.9"><title>From Packets to Security Boundaries</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/_astro/blogs.Pcydf9S5.css"></head> <body> <div class="navigation-wrapper"> <nav class="navigation"> <a href="/">profile</a> <a href="/blogs/">blogs</a> <a href="/projects/">projects</a> <a href="/literature/">literature</a> </nav> </div> <main class="blog"> <header class="blogHeader" id="top"> <h1>From Packets to Security Boundaries</h1> </header> <article class="blogContent"> <!--# Understanding Network Security Beyond Firewalls-->
-<!--_Exploring network sniffing, penetration testing, traffic inspection and network architecture._-->
-<p>Network security is often introduced through firewalls, access control lists and encryption. While these are fundamental components, securing a network requires a much deeper understanding of what actually happens between communicating systems.</p>
-<p>My exploration of network programming, packet capture and penetration testing has shaped how I approach this problem. Rather than treating network security as a collection of configuration rules, I find it more useful to understand the underlying communication mechanisms and the assumptions made by each participating system.</p>
-<h2 id="understanding-the-network-at-packet-level">Understanding the network at packet level</h2>
-<p>A network sniffer provides an interesting starting point. Using Npcap alongside Rust and Tokio, I explored the fundamentals of capturing and processing network traffic.</p>
-<p>Packet capture offers visibility into communication that is otherwise abstracted away by higher-level applications. Examining packet headers, source and destination addresses, transport protocols and payload structures helps establish a practical understanding of network behaviour.</p>
-<p>This is particularly relevant when investigating suspicious connections. An unexpected outbound connection, unusual communication patterns or repeated connection attempts may indicate reconnaissance, misconfiguration or potentially malicious activity.</p>
-<p>However, packet visibility alone does not establish malicious intent. Legitimate applications can exhibit unusual traffic patterns, while sophisticated attacks can deliberately resemble normal communication. Context and correlation are therefore essential.</p>
-<h2 id="security-boundaries-and-attack-surfaces">Security boundaries and attack surfaces</h2>
-<p>Penetration testing introduces another perspective: instead of observing communication from the defensive side, we examine how an attacker might interact with exposed services.</p>
-<p>Tools such as Metasploit and environments such as Kali Linux provide practical ways to investigate vulnerabilities and understand the consequences of insecure configurations.</p>
-<p>One important lesson is that a network’s security is only as strong as its weakest accessible boundary. An exposed SSH service, an unnecessarily permissive firewall rule or an incorrectly segmented internal network can provide opportunities for further compromise.</p>
-<p>This connects directly with concepts such as least privilege, defence in depth and threat modelling. Network segmentation should not simply separate devices into different subnets; it should enforce meaningful restrictions on which systems are allowed to communicate and why.</p>
-<h2 id="moving-towards-a-more-complete-security-model">Moving towards a more complete security model</h2>
-<p>An effective network security strategy combines several layers:</p>
-<ul>
-<li><strong>Visibility:</strong> Packet capture, traffic analysis and network monitoring.</li>
-<li><strong>Prevention:</strong> Firewall policies, access control and service hardening.</li>
-<li><strong>Detection:</strong> Identifying anomalous communication and suspicious behaviour.</li>
-<li><strong>Response:</strong> Investigating incidents, containing affected systems and preserving evidence.</li>
-</ul>
-<p>These controls complement each other. A firewall may prevent unauthorised connections, but monitoring is still necessary to identify suspicious activity that passes through permitted channels.</p>
-<p>Ultimately, understanding network security requires understanding both the protocol-level mechanisms and the security assumptions surrounding them. Building tools that interact directly with network traffic has helped me appreciate the gap between theoretical security policies and their practical enforcement.</p>
-<hr> </article> </main> <article class="profileCard" data-astro-cid-c7gr6yg2> <section class="profile" data-astro-cid-c7gr6yg2> <a href="/" data-astro-cid-c7gr6yg2> <h3 data-astro-cid-c7gr6yg2>Dhrumil Shah</h3> </a> <p data-astro-cid-c7gr6yg2>Systems Programming · Cyber Security · Software Development</p> <nav class="social" aria-label="Author links" data-astro-cid-c7gr6yg2> <a href="https://linkedin.com/in/dhrumil-shah-bssl" target="_blank" rel="noopener noreferrer" data-astro-cid-c7gr6yg2>
-LinkedIn
-</a> <a href="mailto:dhrumilshah.exc@outlook.com?subject=Connect%20Request%20From%20Portfolio" data-astro-cid-c7gr6yg2>
-Email
-</a> <a href="https://github.com/Dhoom0000" target="_blank" rel="noopener noreferrer" data-astro-cid-c7gr6yg2>
-Github
-</a> <a href="/assets/Dhrumil_Shah.pdf" target="_blank" rel="noopener noreferrer" data-astro-cid-c7gr6yg2>
-Resume
-</a> </nav> </section> </article>  <footer class="footer"> <a class="footer-top" href="#top" aria-label="Back to top">
-Back to top ↑
-</a> </footer> </body></html>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content="Astro v5.15.9" />
+        <title>From Packets to Security Boundaries</title>
+        <link rel="icon" href="/favicon.svg" />
+        <link rel="stylesheet" href="/_astro/blogs.Pcydf9S5.css" />
+    </head>
+    <body>
+        <div class="navigation-wrapper">
+            <nav class="navigation">
+                <a href="/">profile</a> <a href="/blogs/">blogs</a>
+                <a href="/projects/">projects</a>
+                <a href="/literature/">literature</a>
+            </nav>
+        </div>
+        <main class="blog">
+            <header class="blogHeader" id="top">
+                <h1>From Packets to Security Boundaries</h1>
+            </header>
+            <article class="blogContent">
+                <!--# Understanding Network Security Beyond Firewalls-->
+                <!--_Exploring network sniffing, penetration testing, traffic inspection and network architecture._-->
+                <p>
+                    Network security is often introduced through firewalls,
+                    access control lists and encryption. While these are
+                    fundamental components, securing a network requires a much
+                    deeper understanding of what actually happens between
+                    communicating systems.
+                </p>
+                <p>
+                    My exploration of network programming, packet capture and
+                    penetration testing has shaped how I approach this problem.
+                    Rather than treating network security as a collection of
+                    configuration rules, I find it more useful to understand the
+                    underlying communication mechanisms and the assumptions made
+                    by each participating system.
+                </p>
+                <h2 id="understanding-the-network-at-packet-level">
+                    Understanding the network at packet level
+                </h2>
+                <p>
+                    A network sniffer provides an interesting starting point.
+                    Using Npcap alongside Rust and Tokio, I explored the
+                    fundamentals of capturing and processing network traffic.
+                </p>
+                <p>
+                    Packet capture offers visibility into communication that is
+                    otherwise abstracted away by higher-level applications.
+                    Examining packet headers, source and destination addresses,
+                    transport protocols and payload structures helps establish a
+                    practical understanding of network behaviour.
+                </p>
+                <p>
+                    This is particularly relevant when investigating suspicious
+                    connections. An unexpected outbound connection, unusual
+                    communication patterns or repeated connection attempts may
+                    indicate reconnaissance, misconfiguration or potentially
+                    malicious activity.
+                </p>
+                <p>
+                    However, packet visibility alone does not establish
+                    malicious intent. Legitimate applications can exhibit
+                    unusual traffic patterns, while sophisticated attacks can
+                    deliberately resemble normal communication. Context and
+                    correlation are therefore essential.
+                </p>
+                <h2 id="security-boundaries-and-attack-surfaces">
+                    Security boundaries and attack surfaces
+                </h2>
+                <p>
+                    Penetration testing introduces another perspective: instead
+                    of observing communication from the defensive side, we
+                    examine how an attacker might interact with exposed
+                    services.
+                </p>
+                <p>
+                    Tools such as Metasploit and environments such as Kali Linux
+                    provide practical ways to investigate vulnerabilities and
+                    understand the consequences of insecure configurations.
+                </p>
+                <p>
+                    One important lesson is that a network’s security is only as
+                    strong as its weakest accessible boundary. An exposed SSH
+                    service, an unnecessarily permissive firewall rule or an
+                    incorrectly segmented internal network can provide
+                    opportunities for further compromise.
+                </p>
+                <p>
+                    This connects directly with concepts such as least
+                    privilege, defence in depth and threat modelling. Network
+                    segmentation should not simply separate devices into
+                    different subnets; it should enforce meaningful restrictions
+                    on which systems are allowed to communicate and why.
+                </p>
+                <h2 id="moving-towards-a-more-complete-security-model">
+                    Moving towards a more complete security model
+                </h2>
+                <p>
+                    An effective network security strategy combines several
+                    layers:
+                </p>
+                <ul>
+                    <li>
+                        <strong>Visibility:</strong> Packet capture, traffic
+                        analysis and network monitoring.
+                    </li>
+                    <li>
+                        <strong>Prevention:</strong> Firewall policies, access
+                        control and service hardening.
+                    </li>
+                    <li>
+                        <strong>Detection:</strong> Identifying anomalous
+                        communication and suspicious behaviour.
+                    </li>
+                    <li>
+                        <strong>Response:</strong> Investigating incidents,
+                        containing affected systems and preserving evidence.
+                    </li>
+                </ul>
+                <p>
+                    These controls complement each other. A firewall may prevent
+                    unauthorised connections, but monitoring is still necessary
+                    to identify suspicious activity that passes through
+                    permitted channels.
+                </p>
+                <p>
+                    Ultimately, understanding network security requires
+                    understanding both the protocol-level mechanisms and the
+                    security assumptions surrounding them. Building tools that
+                    interact directly with network traffic has helped me
+                    appreciate the gap between theoretical security policies and
+                    their practical enforcement.
+                </p>
+                <hr />
+            </article>
+        </main>
+        <article class="profileCard" data-astro-cid-c7gr6yg2>
+            <section class="profile" data-astro-cid-c7gr6yg2>
+                <a href="/" data-astro-cid-c7gr6yg2>
+                    <h3 data-astro-cid-c7gr6yg2>Dhrumil Shah</h3>
+                </a>
+                <p data-astro-cid-c7gr6yg2>
+                    Systems Programming · Cyber Security · Software Development
+                </p>
+                <nav
+                    class="social"
+                    aria-label="Author links"
+                    data-astro-cid-c7gr6yg2
+                >
+                    <a
+                        href="https://linkedin.com/in/dhrumil-shah-bssl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-astro-cid-c7gr6yg2
+                    >
+                        LinkedIn
+                    </a>
+                    <a
+                        href="mailto:dhrumilshah.exc@outlook.com?subject=Connect%20Request%20From%20Portfolio"
+                        data-astro-cid-c7gr6yg2
+                    >
+                        Email
+                    </a>
+                    <a
+                        href="https://github.com/Dhoom0000"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-astro-cid-c7gr6yg2
+                    >
+                        Github
+                    </a>
+                    <a
+                        href="/assets/Dhrumil_Shah.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-astro-cid-c7gr6yg2
+                    >
+                        Resume
+                    </a>
+                </nav>
+            </section>
+        </article>
+        <footer class="footer">
+            <a class="footer-top" href="#top" aria-label="Back to top">
+                Back to top ↑
+            </a>
+        </footer>
+    </body>
+</html>

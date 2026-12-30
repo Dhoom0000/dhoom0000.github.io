@@ -1,47 +1,229 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.15.9"><title>Building Secure Software</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/_astro/blogs.Pcydf9S5.css"></head> <body> <div class="navigation-wrapper"> <nav class="navigation"> <a href="/">profile</a> <a href="/blogs/">blogs</a> <a href="/projects/">projects</a> <a href="/literature/">literature</a> </nav> </div> <main class="blog"> <header class="blogHeader" id="top"> <h1>Building Secure Software</h1> </header> <article class="blogContent"> <!--# Why Application Functionality Is Not Enough-->
-<!--_Combining web application security, secure software engineering, database systems and vulnerability assessment._-->
-<p>A software application can function exactly as intended while still being fundamentally insecure.</p>
-<p>Authentication may work, database queries may return the correct results and the interface may provide a seamless user experience. Yet, if authorisation checks are missing, sensitive data is exposed or input is handled incorrectly, the application can become an entry point for an attacker.</p>
-<p>This is one of the most important distinctions in secure software engineering: correctness and security are related, but they are not interchangeable.</p>
-<p>My exploration of web application security, database development and vulnerability assessment has made me increasingly interested in how security should influence software architecture from the beginning.</p>
-<h2 id="understanding-application-level-vulnerabilities">Understanding application-level vulnerabilities</h2>
-<p>OWASP Juice Shop provides an accessible environment for investigating common web application vulnerabilities.</p>
-<p>The OWASP Top 10 highlights recurring security risks, including broken access control, injection, security misconfiguration and authentication weaknesses.</p>
-<p>What makes these vulnerabilities particularly interesting is that many originate from seemingly reasonable development decisions.</p>
-<p>For example, an application may successfully authenticate a user but fail to verify whether that user is authorised to access a particular resource. Authentication establishes identity; authorisation determines permitted actions.</p>
-<p>Confusing these two concepts can lead to serious data exposure.</p>
-<p>Similarly, database interactions introduce risks when applications construct queries using untrusted input. Parameterised queries help prevent SQL injection by separating query structure from user-supplied values.</p>
-<p>These are not isolated security fixes. They reflect broader architectural principles concerning trust boundaries and input validation.</p>
-<h2 id="security-as-an-engineering-requirement">Security as an engineering requirement</h2>
-<p>Secure software engineering requires developers to consider how their applications might be misused, not just how they are expected to operate.</p>
-<p>Threat modelling is useful here because it encourages systematic identification of assets, entry points, trust boundaries and potential adversaries.</p>
-<p>Consider a simple customer relationship management application backed by a relational database.</p>
-<p>Its security requirements extend beyond implementing login functionality. The system must also consider:</p>
-<ul>
-<li>Whether users can access records belonging to other users.</li>
-<li>Whether administrative functionality is appropriately restricted.</li>
-<li>Whether database operations are protected against injection.</li>
-<li>Whether sensitive information is stored and transmitted securely.</li>
-<li>Whether important actions are recorded for auditing.</li>
-</ul>
-<p>These requirements influence database design, application architecture and testing strategy.</p>
-<h2 id="the-importance-of-vulnerability-assessment">The importance of vulnerability assessment</h2>
-<p>Security testing should not be limited to checking whether an application works under normal conditions.</p>
-<p>A more useful approach is to examine how it behaves when given unexpected inputs, unauthorised requests or deliberately manipulated application state.</p>
-<p>Vulnerability assessment helps identify weaknesses before they are exploited. Penetration testing takes this further by validating whether identified weaknesses can be used to compromise the application within an authorised scope.</p>
-<p>However, discovering vulnerabilities is only part of the process. Each finding needs to be understood, prioritised and connected to an appropriate mitigation.</p>
-<h2 id="moving-towards-security-conscious-development">Moving towards security-conscious development</h2>
-<p>I believe security is most effective when treated as a continuous engineering concern rather than a final testing phase.</p>
-<p>Good architecture, explicit authorisation policies, secure database interactions and meaningful logging reduce the likelihood of entire classes of vulnerabilities.</p>
-<p>The goal is not simply to build applications that resist known attacks. It is to develop software whose underlying design makes insecure behaviour more difficult to introduce in the first place.</p>
-<hr> </article> </main> <article class="profileCard" data-astro-cid-c7gr6yg2> <section class="profile" data-astro-cid-c7gr6yg2> <a href="/" data-astro-cid-c7gr6yg2> <h3 data-astro-cid-c7gr6yg2>Dhrumil Shah</h3> </a> <p data-astro-cid-c7gr6yg2>Systems Programming · Cyber Security · Software Development</p> <nav class="social" aria-label="Author links" data-astro-cid-c7gr6yg2> <a href="https://linkedin.com/in/dhrumil-shah-bssl" target="_blank" rel="noopener noreferrer" data-astro-cid-c7gr6yg2>
-LinkedIn
-</a> <a href="mailto:dhrumilshah.exc@outlook.com?subject=Connect%20Request%20From%20Portfolio" data-astro-cid-c7gr6yg2>
-Email
-</a> <a href="https://github.com/Dhoom0000" target="_blank" rel="noopener noreferrer" data-astro-cid-c7gr6yg2>
-Github
-</a> <a href="/assets/Dhrumil_Shah.pdf" target="_blank" rel="noopener noreferrer" data-astro-cid-c7gr6yg2>
-Resume
-</a> </nav> </section> </article>  <footer class="footer"> <a class="footer-top" href="#top" aria-label="Back to top">
-Back to top ↑
-</a> </footer> </body></html>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="generator" content="Astro v5.15.9" />
+        <title>Building Secure Software</title>
+        <link rel="icon" href="/favicon.svg" />
+        <link rel="stylesheet" href="/_astro/blogs.Pcydf9S5.css" />
+    </head>
+    <body>
+        <div class="navigation-wrapper">
+            <nav class="navigation">
+                <a href="/">profile</a> <a href="/blogs/">blogs</a>
+                <a href="/projects/">projects</a>
+                <a href="/literature/">literature</a>
+            </nav>
+        </div>
+        <main class="blog">
+            <header class="blogHeader" id="top">
+                <h1>Building Secure Software</h1>
+            </header>
+            <article class="blogContent">
+                <!--# Why Application Functionality Is Not Enough-->
+                <!--_Combining web application security, secure software engineering, database systems and vulnerability assessment._-->
+                <p>
+                    A software application can function exactly as intended
+                    while still being fundamentally insecure.
+                </p>
+                <p>
+                    Authentication may work, database queries may return the
+                    correct results and the interface may provide a seamless
+                    user experience. Yet, if authorisation checks are missing,
+                    sensitive data is exposed or input is handled incorrectly,
+                    the application can become an entry point for an attacker.
+                </p>
+                <p>
+                    This is one of the most important distinctions in secure
+                    software engineering: correctness and security are related,
+                    but they are not interchangeable.
+                </p>
+                <p>
+                    My exploration of web application security, database
+                    development and vulnerability assessment has made me
+                    increasingly interested in how security should influence
+                    software architecture from the beginning.
+                </p>
+                <h2 id="understanding-application-level-vulnerabilities">
+                    Understanding application-level vulnerabilities
+                </h2>
+                <p>
+                    OWASP Juice Shop provides an accessible environment for
+                    investigating common web application vulnerabilities.
+                </p>
+                <p>
+                    The OWASP Top 10 highlights recurring security risks,
+                    including broken access control, injection, security
+                    misconfiguration and authentication weaknesses.
+                </p>
+                <p>
+                    What makes these vulnerabilities particularly interesting is
+                    that many originate from seemingly reasonable development
+                    decisions.
+                </p>
+                <p>
+                    For example, an application may successfully authenticate a
+                    user but fail to verify whether that user is authorised to
+                    access a particular resource. Authentication establishes
+                    identity; authorisation determines permitted actions.
+                </p>
+                <p>
+                    Confusing these two concepts can lead to serious data
+                    exposure.
+                </p>
+                <p>
+                    Similarly, database interactions introduce risks when
+                    applications construct queries using untrusted input.
+                    Parameterised queries help prevent SQL injection by
+                    separating query structure from user-supplied values.
+                </p>
+                <p>
+                    These are not isolated security fixes. They reflect broader
+                    architectural principles concerning trust boundaries and
+                    input validation.
+                </p>
+                <h2 id="security-as-an-engineering-requirement">
+                    Security as an engineering requirement
+                </h2>
+                <p>
+                    Secure software engineering requires developers to consider
+                    how their applications might be misused, not just how they
+                    are expected to operate.
+                </p>
+                <p>
+                    Threat modelling is useful here because it encourages
+                    systematic identification of assets, entry points, trust
+                    boundaries and potential adversaries.
+                </p>
+                <p>
+                    Consider a simple customer relationship management
+                    application backed by a relational database.
+                </p>
+                <p>
+                    Its security requirements extend beyond implementing login
+                    functionality. The system must also consider:
+                </p>
+                <ul>
+                    <li>
+                        Whether users can access records belonging to other
+                        users.
+                    </li>
+                    <li>
+                        Whether administrative functionality is appropriately
+                        restricted.
+                    </li>
+                    <li>
+                        Whether database operations are protected against
+                        injection.
+                    </li>
+                    <li>
+                        Whether sensitive information is stored and transmitted
+                        securely.
+                    </li>
+                    <li>
+                        Whether important actions are recorded for auditing.
+                    </li>
+                </ul>
+                <p>
+                    These requirements influence database design, application
+                    architecture and testing strategy.
+                </p>
+                <h2 id="the-importance-of-vulnerability-assessment">
+                    The importance of vulnerability assessment
+                </h2>
+                <p>
+                    Security testing should not be limited to checking whether
+                    an application works under normal conditions.
+                </p>
+                <p>
+                    A more useful approach is to examine how it behaves when
+                    given unexpected inputs, unauthorised requests or
+                    deliberately manipulated application state.
+                </p>
+                <p>
+                    Vulnerability assessment helps identify weaknesses before
+                    they are exploited. Penetration testing takes this further
+                    by validating whether identified weaknesses can be used to
+                    compromise the application within an authorised scope.
+                </p>
+                <p>
+                    However, discovering vulnerabilities is only part of the
+                    process. Each finding needs to be understood, prioritised
+                    and connected to an appropriate mitigation.
+                </p>
+                <h2 id="moving-towards-security-conscious-development">
+                    Moving towards security-conscious development
+                </h2>
+                <p>
+                    I believe security is most effective when treated as a
+                    continuous engineering concern rather than a final testing
+                    phase.
+                </p>
+                <p>
+                    Good architecture, explicit authorisation policies, secure
+                    database interactions and meaningful logging reduce the
+                    likelihood of entire classes of vulnerabilities.
+                </p>
+                <p>
+                    The goal is not simply to build applications that resist
+                    known attacks. It is to develop software whose underlying
+                    design makes insecure behaviour more difficult to introduce
+                    in the first place.
+                </p>
+                <hr />
+            </article>
+        </main>
+        <article class="profileCard" data-astro-cid-c7gr6yg2>
+            <section class="profile" data-astro-cid-c7gr6yg2>
+                <a href="/" data-astro-cid-c7gr6yg2>
+                    <h3 data-astro-cid-c7gr6yg2>Dhrumil Shah</h3>
+                </a>
+                <p data-astro-cid-c7gr6yg2>
+                    Systems Programming · Cyber Security · Software Development
+                </p>
+                <nav
+                    class="social"
+                    aria-label="Author links"
+                    data-astro-cid-c7gr6yg2
+                >
+                    <a
+                        href="https://linkedin.com/in/dhrumil-shah-bssl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-astro-cid-c7gr6yg2
+                    >
+                        LinkedIn
+                    </a>
+                    <a
+                        href="mailto:dhrumilshah.exc@outlook.com?subject=Connect%20Request%20From%20Portfolio"
+                        data-astro-cid-c7gr6yg2
+                    >
+                        Email
+                    </a>
+                    <a
+                        href="https://github.com/Dhoom0000"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-astro-cid-c7gr6yg2
+                    >
+                        Github
+                    </a>
+                    <a
+                        href="/assets/Dhrumil_Shah.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-astro-cid-c7gr6yg2
+                    >
+                        Resume
+                    </a>
+                </nav>
+            </section>
+        </article>
+        <footer class="footer">
+            <a class="footer-top" href="#top" aria-label="Back to top">
+                Back to top ↑
+            </a>
+        </footer>
+    </body>
+</html>
